@@ -124,6 +124,18 @@ spdx:
     sh:nodeKind sh:IRI ;
     sh:property 
         [
+            sh:class <https://spdx.org/rdf/3/terms/AI/AgentTrustLevel> ;
+            sh:in (
+                <https://spdx.org/rdf/3/terms/AI/AgentTrustLevel/unverified>
+                <https://spdx.org/rdf/3/terms/AI/AgentTrustLevel/selfDeclared>
+                <https://spdx.org/rdf/3/terms/AI/AgentTrustLevel/thirdPartyReviewed>
+                <https://spdx.org/rdf/3/terms/AI/AgentTrustLevel/certified>
+            ) ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://spdx.org/rdf/3/terms/AI/agentTrustLevel> ;
+        ] ,
+        [
             sh:class <https://spdx.org/rdf/3/terms/AI/SafetyRiskAssessmentType> ;
             sh:in (
                 <https://spdx.org/rdf/3/terms/AI/SafetyRiskAssessmentType/serious>
@@ -134,6 +146,11 @@ spdx:
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path <https://spdx.org/rdf/3/terms/AI/safetyRiskAssessment> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/AI/agentCapability> ;
         ] ,
         [
             sh:class ns1:Specification ;
@@ -153,25 +170,13 @@ spdx:
                 <https://spdx.org/rdf/3/terms/Core/Modality/video>
             ) ;
             sh:nodeKind sh:IRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Software/inputModality> ;
+            sh:path <https://spdx.org/rdf/3/terms/Software/outputModality> ;
         ] ,
         [
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:path <https://spdx.org/rdf/3/terms/AI/limitation> ;
-        ] ,
-        [
-            sh:class <https://spdx.org/rdf/3/terms/AI/AgentTrustLevel> ;
-            sh:in (
-                <https://spdx.org/rdf/3/terms/AI/AgentTrustLevel/unverified>
-                <https://spdx.org/rdf/3/terms/AI/AgentTrustLevel/selfDeclared>
-                <https://spdx.org/rdf/3/terms/AI/AgentTrustLevel/thirdPartyReviewed>
-                <https://spdx.org/rdf/3/terms/AI/AgentTrustLevel/certified>
-            ) ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:path <https://spdx.org/rdf/3/terms/AI/agentTrustLevel> ;
         ] ,
         [
             sh:class <https://spdx.org/rdf/3/terms/AI/AgentMemoryMode> ;
@@ -201,12 +206,7 @@ spdx:
                 <https://spdx.org/rdf/3/terms/Core/Modality/video>
             ) ;
             sh:nodeKind sh:IRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Software/outputModality> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/AI/agentCapability> ;
+            sh:path <https://spdx.org/rdf/3/terms/Software/inputModality> ;
         ] ;
 .
 
@@ -218,6 +218,76 @@ spdx:
     rdfs:subClassOf <https://spdx.org/rdf/3/terms/Software/Package> ;
     sh:nodeKind sh:IRI ;
     sh:property 
+        [
+            sh:class ns1:IsoAutomationLevel ;
+            sh:in (
+                <https://spdx.org/rdf/3/terms/Core/IsoAutomationLevel/autonomous>
+                <https://spdx.org/rdf/3/terms/Core/IsoAutomationLevel/fullAutomation>
+                <https://spdx.org/rdf/3/terms/Core/IsoAutomationLevel/highAutomation>
+                <https://spdx.org/rdf/3/terms/Core/IsoAutomationLevel/conditionalAutomation>
+                <https://spdx.org/rdf/3/terms/Core/IsoAutomationLevel/partialAutomation>
+                <https://spdx.org/rdf/3/terms/Core/IsoAutomationLevel/assistiveAutomation>
+                <https://spdx.org/rdf/3/terms/Core/IsoAutomationLevel/notAutomated>
+            ) ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ns1:isoAutomationLevel ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/AI/informationAboutTraining> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/AI/standardCompliance> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/AI/informationAboutApplication> ;
+        ] ,
+        [
+            sh:class ns1:PresenceType ;
+            sh:in (
+                <https://spdx.org/rdf/3/terms/Core/PresenceType/yes>
+                <https://spdx.org/rdf/3/terms/Core/PresenceType/no>
+                <https://spdx.org/rdf/3/terms/Core/PresenceType/noAssertion>
+            ) ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://spdx.org/rdf/3/terms/AI/autonomyType> ;
+        ] ,
+        [
+            sh:class ns1:DictionaryEntry ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path <https://spdx.org/rdf/3/terms/AI/hyperparameter> ;
+        ] ,
+        [
+            sh:class ns1:DictionaryEntry ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path <https://spdx.org/rdf/3/terms/AI/metricDecisionThreshold> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/AI/modelDataPreprocessing> ;
+        ] ,
+        [
+            sh:class <https://spdx.org/rdf/3/terms/AI/EnergyConsumption> ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path <https://spdx.org/rdf/3/terms/AI/energyConsumption> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/AI/limitation> ;
+        ] ,
         [
             sh:class ns1:PresenceType ;
             sh:in (
@@ -242,10 +312,9 @@ spdx:
             sh:path <https://spdx.org/rdf/3/terms/AI/safetyRiskAssessment> ;
         ] ,
         [
-            sh:class <https://spdx.org/rdf/3/terms/AI/EnergyConsumption> ;
-            sh:maxCount 1 ;
+            sh:class ns1:DictionaryEntry ;
             sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/AI/energyConsumption> ;
+            sh:path <https://spdx.org/rdf/3/terms/AI/metric> ;
         ] ,
         [
             sh:datatype xsd:string ;
@@ -254,82 +323,13 @@ spdx:
         ] ,
         [
             sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/AI/informationAboutApplication> ;
-        ] ,
-        [
-            sh:class ns1:PresenceType ;
-            sh:in (
-                <https://spdx.org/rdf/3/terms/Core/PresenceType/yes>
-                <https://spdx.org/rdf/3/terms/Core/PresenceType/no>
-                <https://spdx.org/rdf/3/terms/Core/PresenceType/noAssertion>
-            ) ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:path <https://spdx.org/rdf/3/terms/AI/autonomyType> ;
-        ] ,
-        [
-            sh:class ns1:IsoAutomationLevel ;
-            sh:in (
-                <https://spdx.org/rdf/3/terms/Core/IsoAutomationLevel/autonomous>
-                <https://spdx.org/rdf/3/terms/Core/IsoAutomationLevel/fullAutomation>
-                <https://spdx.org/rdf/3/terms/Core/IsoAutomationLevel/highAutomation>
-                <https://spdx.org/rdf/3/terms/Core/IsoAutomationLevel/conditionalAutomation>
-                <https://spdx.org/rdf/3/terms/Core/IsoAutomationLevel/partialAutomation>
-                <https://spdx.org/rdf/3/terms/Core/IsoAutomationLevel/assistiveAutomation>
-                <https://spdx.org/rdf/3/terms/Core/IsoAutomationLevel/notAutomated>
-            ) ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:path ns1:isoAutomationLevel ;
-        ] ,
-        [
-            sh:class ns1:DictionaryEntry ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/AI/metric> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
             sh:nodeKind sh:Literal ;
             sh:path <https://spdx.org/rdf/3/terms/AI/domain> ;
-        ] ,
-        [
-            sh:class ns1:DictionaryEntry ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/AI/metricDecisionThreshold> ;
         ] ,
         [
             sh:datatype xsd:string ;
             sh:nodeKind sh:Literal ;
             sh:path <https://spdx.org/rdf/3/terms/AI/typeOfModel> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/AI/modelDataPreprocessing> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/AI/limitation> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/AI/standardCompliance> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/AI/informationAboutTraining> ;
-        ] ,
-        [
-            sh:class ns1:DictionaryEntry ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/AI/hyperparameter> ;
         ] ;
 .
 
@@ -647,39 +647,7 @@ could be used during the inference."""@en ;
             sh:datatype xsd:dateTimeStamp ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path ns1:endTime ;
-            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Build/buildId> ;
-        ] ,
-        [
-            sh:class ns1:Hash ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Build/configSourceDigest> ;
-        ] ,
-        [
-            sh:datatype xsd:dateTimeStamp ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
             sh:path ns1:startTime ;
-            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
-        ] ,
-        [
-            sh:datatype xsd:dateTimeStamp ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Build/buildEndTime> ;
-            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
-        ] ,
-        [
-            sh:datatype xsd:dateTimeStamp ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Build/buildStartTime> ;
             sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
         ] ,
         [
@@ -695,9 +663,27 @@ could be used during the inference."""@en ;
             sh:path <https://spdx.org/rdf/3/terms/Build/configSourceEntrypoint> ;
         ] ,
         [
+            sh:datatype xsd:anyURI ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Build/configSourceUri> ;
+        ] ,
+        [
             sh:class ns1:DictionaryEntry ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:path <https://spdx.org/rdf/3/terms/Build/environment> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Build/buildId> ;
+        ] ,
+        [
+            sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Build/buildEndTime> ;
+            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
         ] ,
         [
             sh:class ns1:DictionaryEntry ;
@@ -705,9 +691,23 @@ could be used during the inference."""@en ;
             sh:path <https://spdx.org/rdf/3/terms/Build/parameter> ;
         ] ,
         [
-            sh:datatype xsd:anyURI ;
+            sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Build/configSourceUri> ;
+            sh:path <https://spdx.org/rdf/3/terms/Build/buildStartTime> ;
+            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
+        ] ,
+        [
+            sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:endTime ;
+            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
+        ] ,
+        [
+            sh:class ns1:Hash ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path <https://spdx.org/rdf/3/terms/Build/configSourceDigest> ;
         ] ;
 .
 
@@ -786,14 +786,14 @@ ns1:Annotation
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path ns1:contentType ;
-            sh:pattern "^[^\\/]+\\/[^\\/]+$" ;
+            sh:path ns1:statement ;
         ] ,
         [
-            sh:datatype xsd:string ;
+            sh:class ns1:Element ;
             sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:statement ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ns1:subject ;
         ] ,
         [
             sh:class ns1:AnnotationType ;
@@ -808,11 +808,11 @@ ns1:Annotation
             sh:path ns1:annotationType ;
         ] ,
         [
-            sh:class ns1:Element ;
+            sh:datatype xsd:string ;
             sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:path ns1:subject ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:contentType ;
+            sh:pattern "^[^\\/]+\\/[^\\/]+$" ;
         ] ;
 .
 
@@ -1736,18 +1736,6 @@ ns1:PackageVerificationCode
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property 
         [
-            sh:datatype xsd:string ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:packageVerificationCodeExcludedFile ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:hashValue ;
-        ] ,
-        [
             sh:class ns1:HashAlgorithm ;
             sh:in (
                 <https://spdx.org/rdf/3/terms/Core/HashAlgorithm/adler32>
@@ -1777,6 +1765,18 @@ ns1:PackageVerificationCode
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path ns1:algorithm ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:packageVerificationCodeExcludedFile ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:hashValue ;
         ] ;
 .
 
@@ -1797,11 +1797,6 @@ ns1:PhysicalLocation
     sh:property 
         [
             sh:datatype xsd:string ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:geographicPointLocation ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:path ns1:postOfficeBoxNumber ;
@@ -1810,7 +1805,7 @@ ns1:PhysicalLocation
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path ns1:postalName ;
+            sh:path ns1:postalCode ;
         ] ,
         [
             sh:datatype xsd:string ;
@@ -1822,19 +1817,18 @@ ns1:PhysicalLocation
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path ns1:streetAddress ;
+            sh:path ns1:postalName ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:geographicPointLocation ;
         ] ,
         [
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:path ns1:city ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:postalCode ;
         ] ,
         [
             sh:datatype xsd:string ;
@@ -1848,6 +1842,12 @@ ns1:PhysicalLocation
             sh:nodeKind sh:Literal ;
             sh:path ns1:country ;
             sh:pattern "^[A-Z]{3}$" ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:streetAddress ;
         ] ;
     sh:sparql
         [
@@ -2768,15 +2768,15 @@ ns1:RoleRelationship
     sh:nodeKind sh:IRI ;
     sh:property 
         [
+            sh:class ns1:Agent ;
+            sh:nodeKind sh:IRI ;
+            sh:path ns1:assignedBy ;
+        ] ,
+        [
             sh:class ns1:Role ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path ns1:givenRole ;
-        ] ,
-        [
-            sh:class ns1:Agent ;
-            sh:nodeKind sh:IRI ;
-            sh:path ns1:assignedBy ;
         ] ;
 .
 
@@ -2789,12 +2789,6 @@ ns1:SpdxDocument
     sh:nodeKind sh:IRI ;
     sh:property 
         [
-            sh:class <https://spdx.org/rdf/3/terms/SimpleLicensing/AnyLicenseInfo> ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:path ns1:dataLicense ;
-        ] ,
-        [
             sh:class ns1:ExternalMap ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:path ns1:import ;
@@ -2803,6 +2797,12 @@ ns1:SpdxDocument
             sh:class ns1:NamespaceMap ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:path ns1:namespaceMap ;
+        ] ,
+        [
+            sh:class <https://spdx.org/rdf/3/terms/SimpleLicensing/AnyLicenseInfo> ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ns1:dataLicense ;
         ] ;
 .
 
@@ -3440,10 +3440,23 @@ ns1:value
     sh:nodeKind sh:IRI ;
     sh:property 
         [
+            sh:class <https://spdx.org/rdf/3/terms/Dataset/DatasetAvailabilityType> ;
+            sh:in (
+                <https://spdx.org/rdf/3/terms/Dataset/DatasetAvailabilityType/clickthrough>
+                <https://spdx.org/rdf/3/terms/Dataset/DatasetAvailabilityType/directDownload>
+                <https://spdx.org/rdf/3/terms/Dataset/DatasetAvailabilityType/query>
+                <https://spdx.org/rdf/3/terms/Dataset/DatasetAvailabilityType/registration>
+                <https://spdx.org/rdf/3/terms/Dataset/DatasetAvailabilityType/scrapingScript>
+            ) ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://spdx.org/rdf/3/terms/Dataset/datasetAvailability> ;
+        ] ,
+        [
             sh:datatype xsd:string ;
+            sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path ns1:inLanguage ;
-            sh:pattern "^([a-zA-Z]{2,8}|[iIxX])(-[a-zA-Z0-9]{1,8})*$" ;
+            sh:path <https://spdx.org/rdf/3/terms/Dataset/datasetNoise> ;
         ] ,
         [
             sh:class <https://spdx.org/rdf/3/terms/Dataset/DatasetType> ;
@@ -3468,22 +3481,60 @@ ns1:value
             sh:path <https://spdx.org/rdf/3/terms/Dataset/datasetType> ;
         ] ,
         [
-            sh:class <https://spdx.org/rdf/3/terms/Dataset/DatasetAvailabilityType> ;
+            sh:datatype xsd:string ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Dataset/knownBias> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Dataset/intendedUse> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:inLanguage ;
+            sh:pattern "^([a-zA-Z]{2,8}|[iIxX])(-[a-zA-Z0-9]{1,8})*$" ;
+        ] ,
+        [
+            sh:datatype xsd:nonNegativeInteger ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Dataset/datasetSize> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Dataset/dataPreprocessing> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Dataset/datasetUpdateMechanism> ;
+        ] ,
+        [
+            sh:class ns1:PresenceType ;
             sh:in (
-                <https://spdx.org/rdf/3/terms/Dataset/DatasetAvailabilityType/clickthrough>
-                <https://spdx.org/rdf/3/terms/Dataset/DatasetAvailabilityType/directDownload>
-                <https://spdx.org/rdf/3/terms/Dataset/DatasetAvailabilityType/query>
-                <https://spdx.org/rdf/3/terms/Dataset/DatasetAvailabilityType/registration>
-                <https://spdx.org/rdf/3/terms/Dataset/DatasetAvailabilityType/scrapingScript>
+                <https://spdx.org/rdf/3/terms/Core/PresenceType/yes>
+                <https://spdx.org/rdf/3/terms/Core/PresenceType/no>
+                <https://spdx.org/rdf/3/terms/Core/PresenceType/noAssertion>
             ) ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Dataset/datasetAvailability> ;
+            sh:path <https://spdx.org/rdf/3/terms/Dataset/hasSensitivePersonalInformation> ;
         ] ,
         [
             sh:datatype xsd:string ;
             sh:nodeKind sh:Literal ;
             sh:path <https://spdx.org/rdf/3/terms/Dataset/anonymizationMethodUsed> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Dataset/dataCollectionProcess> ;
         ] ,
         [
             sh:class <https://spdx.org/rdf/3/terms/Dataset/ConfidentialityLevelType> ;
@@ -3502,57 +3553,6 @@ ns1:value
             sh:class ns1:DictionaryEntry ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:path <https://spdx.org/rdf/3/terms/Dataset/sensor> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Dataset/dataCollectionProcess> ;
-        ] ,
-        [
-            sh:datatype xsd:nonNegativeInteger ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Dataset/datasetSize> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Dataset/knownBias> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Dataset/datasetUpdateMechanism> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Dataset/intendedUse> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Dataset/dataPreprocessing> ;
-        ] ,
-        [
-            sh:class ns1:PresenceType ;
-            sh:in (
-                <https://spdx.org/rdf/3/terms/Core/PresenceType/yes>
-                <https://spdx.org/rdf/3/terms/Core/PresenceType/no>
-                <https://spdx.org/rdf/3/terms/Core/PresenceType/noAssertion>
-            ) ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Dataset/hasSensitivePersonalInformation> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Dataset/datasetNoise> ;
         ] ;
 .
 
@@ -3835,13 +3835,13 @@ only one of the elements applies."""@en ;
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/deprecatedVersion> ;
+            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/listVersionAdded> ;
         ] ,
         [
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/listVersionAdded> ;
+            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/deprecatedVersion> ;
         ] ;
 .
 
@@ -3873,18 +3873,18 @@ text applied to it."""@en ;
     sh:nodeKind sh:IRI ;
     sh:property 
         [
-            sh:class <https://spdx.org/rdf/3/terms/ExpandedLicensing/LicenseAddition> ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/subjectAddition> ;
-        ] ,
-        [
             sh:class <https://spdx.org/rdf/3/terms/ExpandedLicensing/ExtendableLicense> ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/subjectExtendableLicense> ;
+        ] ,
+        [
+            sh:class <https://spdx.org/rdf/3/terms/ExpandedLicensing/LicenseAddition> ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/subjectAddition> ;
         ] ;
 .
 
@@ -3985,13 +3985,6 @@ by the License."""@en ;
     sh:nodeKind sh:IRI ;
     sh:property 
         [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/FunctionalSafety/assumptionStatement> ;
-        ] ,
-        [
             sh:class ns1:ExternalIdentifier ;
             sh:maxCount 1 ;
             sh:nodeKind sh:BlankNodeOrIRI ;
@@ -4001,6 +3994,13 @@ by the License."""@en ;
             sh:datatype xsd:string ;
             sh:nodeKind sh:Literal ;
             sh:path ns1:rationale ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/FunctionalSafety/assumptionStatement> ;
         ] ;
 .
 
@@ -4020,6 +4020,13 @@ by the License."""@en ;
             sh:path <https://spdx.org/rdf/3/terms/FunctionalSafety/evaluationBasedOn> ;
         ] ,
         [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:rationale ;
+        ] ,
+        [
             sh:class <https://spdx.org/rdf/3/terms/FunctionalSafety/EvaluationResultType> ;
             sh:in (
                 <https://spdx.org/rdf/3/terms/FunctionalSafety/EvaluationResultType/pass>
@@ -4030,13 +4037,6 @@ by the License."""@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path <https://spdx.org/rdf/3/terms/FunctionalSafety/evaluation> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:rationale ;
         ] ;
 .
 
@@ -4454,13 +4454,13 @@ or requirement."""@en ;
             sh:class <https://spdx.org/rdf/3/terms/Hardware/Dimensions> ;
             sh:maxCount 1 ;
             sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Hardware/centerOfMass> ;
+            sh:path <https://spdx.org/rdf/3/terms/Hardware/dimensions> ;
         ] ,
         [
             sh:class <https://spdx.org/rdf/3/terms/Hardware/Dimensions> ;
             sh:maxCount 1 ;
             sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Hardware/dimensions> ;
+            sh:path <https://spdx.org/rdf/3/terms/Hardware/centerOfMass> ;
         ] ,
         [
             sh:class ns1:UnitOfMeasure ;
@@ -4484,15 +4484,15 @@ or requirement."""@en ;
             sh:path ns1:version ;
         ] ,
         [
+            sh:class ns1:DefinedType ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path <https://spdx.org/rdf/3/terms/Hardware/hazard> ;
+        ] ,
+        [
             sh:datatype xsd:string ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:path <https://spdx.org/rdf/3/terms/Hardware/partNumber> ;
-        ] ,
-        [
-            sh:class ns1:DefinedType ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Hardware/hazard> ;
         ] ;
 .
 
@@ -4629,11 +4629,24 @@ such as an original equipment manufacturer (OEM)."""@en ;
     sh:nodeKind sh:IRI ;
     sh:property 
         [
+            sh:class <https://spdx.org/rdf/3/terms/Operations/ExportControlClassification> ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path <https://spdx.org/rdf/3/terms/Operations/exportControlClassificationResult> ;
+        ] ,
+        [
             sh:datatype xsd:dateTimeStamp ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:path <https://spdx.org/rdf/3/terms/Operations/assessmentTime> ;
             sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
+        ] ,
+        [
+            sh:class ns1:Element ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://spdx.org/rdf/3/terms/Operations/assessedElement> ;
         ] ,
         [
             sh:class <https://spdx.org/rdf/3/terms/Operations/Project> ;
@@ -4646,19 +4659,6 @@ such as an original equipment manufacturer (OEM)."""@en ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path <https://spdx.org/rdf/3/terms/Operations/assessor> ;
-        ] ,
-        [
-            sh:class <https://spdx.org/rdf/3/terms/Operations/ExportControlClassification> ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Operations/exportControlClassificationResult> ;
-        ] ,
-        [
-            sh:class ns1:Element ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Operations/assessedElement> ;
         ] ;
 .
 
@@ -4817,18 +4817,18 @@ such as an original equipment manufacturer (OEM)."""@en ;
             sh:path <https://spdx.org/rdf/3/terms/Security/severity> ;
         ] ,
         [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Security/vectorString> ;
-        ] ,
-        [
             sh:datatype xsd:decimal ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:path <https://spdx.org/rdf/3/terms/Security/score> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Security/vectorString> ;
         ] ;
 .
 
@@ -5010,18 +5010,18 @@ affected by the vulnerability."""@en ;
     sh:nodeKind sh:IRI ;
     sh:property 
         [
-            sh:datatype xsd:dateTimeStamp ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Security/actionStatementTime> ;
-            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
-        ] ,
-        [
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:path <https://spdx.org/rdf/3/terms/Security/actionStatement> ;
+        ] ,
+        [
+            sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Security/actionStatementTime> ;
+            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
         ] ;
 .
 
@@ -5083,6 +5083,19 @@ not affected by the vulnerability."""@en ;
     sh:nodeKind sh:IRI ;
     sh:property 
         [
+            sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Security/impactStatementTime> ;
+            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Security/impactStatement> ;
+        ] ,
+        [
             sh:class <https://spdx.org/rdf/3/terms/Security/VexJustificationType> ;
             sh:in (
                 <https://spdx.org/rdf/3/terms/Security/VexJustificationType/componentNotPresent>
@@ -5094,19 +5107,6 @@ not affected by the vulnerability."""@en ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path <https://spdx.org/rdf/3/terms/Security/justificationType> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Security/impactStatement> ;
-        ] ,
-        [
-            sh:datatype xsd:dateTimeStamp ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Security/impactStatementTime> ;
-            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
         ] ;
 .
 
@@ -5130,13 +5130,6 @@ investigated."""@en ;
             sh:datatype xsd:dateTimeStamp ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Security/withdrawnTime> ;
-            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
-        ] ,
-        [
-            sh:datatype xsd:dateTimeStamp ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
             sh:path <https://spdx.org/rdf/3/terms/Security/modifiedTime> ;
             sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
         ] ,
@@ -5145,6 +5138,13 @@ investigated."""@en ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:path <https://spdx.org/rdf/3/terms/Security/publishedTime> ;
+            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
+        ] ,
+        [
+            sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Security/withdrawnTime> ;
             sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
         ] ;
 .
@@ -5333,16 +5333,16 @@ relationship."""@en ;
             sh:path <https://spdx.org/rdf/3/terms/SimpleLicensing/licenseExpression> ;
         ] ,
         [
-            sh:class ns1:DictionaryEntry ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/SimpleLicensing/customIdToUri> ;
-        ] ,
-        [
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:path <https://spdx.org/rdf/3/terms/SimpleLicensing/licenseListVersion> ;
             sh:pattern "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))?$" ;
+        ] ,
+        [
+            sh:class ns1:DictionaryEntry ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path <https://spdx.org/rdf/3/terms/SimpleLicensing/customIdToUri> ;
         ] ;
 .
 
@@ -5446,26 +5446,26 @@ New documents should use [customIdToLicense](./customIdToLicense.md) instead."""
     sh:nodeKind sh:IRI ;
     sh:property 
         [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Software/sourceInfo> ;
-        ] ,
-        [
             sh:datatype xsd:anyURI ;
             sh:nodeKind sh:Literal ;
             sh:path <https://spdx.org/rdf/3/terms/Software/homePage> ;
         ] ,
         [
             sh:datatype xsd:string ;
-            sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Software/packageVersion> ;
+            sh:path <https://spdx.org/rdf/3/terms/Software/attributionText> ;
         ] ,
         [
             sh:datatype xsd:string ;
+            sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Software/attributionText> ;
+            sh:path <https://spdx.org/rdf/3/terms/Software/sourceInfo> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Software/packageVersion> ;
         ] ,
         [
             sh:datatype xsd:string ;
@@ -5858,6 +5858,12 @@ for a software Package."""@en ;
     sh:nodeKind sh:IRI ;
     sh:property 
         [
+            sh:class ns1:Agent ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://spdx.org/rdf/3/terms/SupplyChain/previousResponsibleAgent> ;
+        ] ,
+        [
             sh:class ns1:Element ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
@@ -5869,12 +5875,6 @@ for a software Package."""@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path <https://spdx.org/rdf/3/terms/SupplyChain/currentResponsibleAgent> ;
-        ] ,
-        [
-            sh:class ns1:Agent ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:path <https://spdx.org/rdf/3/terms/SupplyChain/previousResponsibleAgent> ;
         ] ,
         [
             sh:class <https://spdx.org/rdf/3/terms/SupplyChain/ResponsibilityType> ;
@@ -5901,18 +5901,12 @@ for a software Package."""@en ;
             sh:class ns1:Agent ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
-            sh:path <https://spdx.org/rdf/3/terms/SupplyChain/plannedCurrentResponsibleAgent> ;
+            sh:path <https://spdx.org/rdf/3/terms/SupplyChain/plannedPreviousResponsibleAgent> ;
         ] ,
         [
             sh:class ns1:Element ;
             sh:nodeKind sh:IRI ;
             sh:path <https://spdx.org/rdf/3/terms/SupplyChain/plannedProductOfResponsibilityChange> ;
-        ] ,
-        [
-            sh:class ns1:Agent ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:path <https://spdx.org/rdf/3/terms/SupplyChain/plannedPreviousResponsibleAgent> ;
         ] ,
         [
             sh:class <https://spdx.org/rdf/3/terms/SupplyChain/ResponsibilityType> ;
@@ -5924,6 +5918,12 @@ for a software Package."""@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path <https://spdx.org/rdf/3/terms/SupplyChain/responsibilityCategory> ;
+        ] ,
+        [
+            sh:class ns1:Agent ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://spdx.org/rdf/3/terms/SupplyChain/plannedCurrentResponsibleAgent> ;
         ] ;
 .
 
@@ -6002,14 +6002,14 @@ for a software Package."""@en ;
         ] ,
         [
             sh:class ns1:Location ;
-            sh:nodeKind sh:IRI ;
-            sh:path <https://spdx.org/rdf/3/terms/SupplyChain/dropoffLocation> ;
-        ] ,
-        [
-            sh:class ns1:Location ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path <https://spdx.org/rdf/3/terms/SupplyChain/pickupLocation> ;
+        ] ,
+        [
+            sh:class ns1:Location ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://spdx.org/rdf/3/terms/SupplyChain/dropoffLocation> ;
         ] ;
 .
 
@@ -6022,14 +6022,14 @@ for a software Package."""@en ;
     sh:nodeKind sh:IRI ;
     sh:property 
         [
-            sh:class ns1:Location ;
-            sh:nodeKind sh:IRI ;
-            sh:path <https://spdx.org/rdf/3/terms/SupplyChain/plannedDropoffLocation> ;
-        ] ,
-        [
             sh:datatype xsd:string ;
             sh:nodeKind sh:Literal ;
             sh:path <https://spdx.org/rdf/3/terms/SupplyChain/plannedTransportRoute> ;
+        ] ,
+        [
+            sh:class ns1:Location ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://spdx.org/rdf/3/terms/SupplyChain/plannedDropoffLocation> ;
         ] ,
         [
             sh:class ns1:Location ;
@@ -7107,12 +7107,12 @@ different stages of its lifecycle."""@en ;
         [
             sh:class <https://spdx.org/rdf/3/terms/AI/EnergyConsumptionDescription> ;
             sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/AI/inferenceEnergyConsumption> ;
+            sh:path <https://spdx.org/rdf/3/terms/AI/finetuningEnergyConsumption> ;
         ] ,
         [
             sh:class <https://spdx.org/rdf/3/terms/AI/EnergyConsumptionDescription> ;
             sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/AI/finetuningEnergyConsumption> ;
+            sh:path <https://spdx.org/rdf/3/terms/AI/inferenceEnergyConsumption> ;
         ] ;
 .
 
@@ -7140,6 +7140,16 @@ ns1:ElementCollection
     rdfs:subClassOf ns1:Element ;
     sh:nodeKind sh:IRI ;
     sh:property 
+        [
+            sh:class ns1:Element ;
+            sh:nodeKind sh:IRI ;
+            sh:path ns1:rootElement ;
+        ] ,
+        [
+            sh:class ns1:Element ;
+            sh:nodeKind sh:IRI ;
+            sh:path ns1:element ;
+        ] ,
         [
             sh:message "https://spdx.org/rdf/3/terms/Core/ElementCollection is an abstract class and should not be instantiated directly. Instantiate a subclass instead."@en ;
             sh:not
@@ -7169,16 +7179,6 @@ ns1:ElementCollection
             ) ;
             sh:nodeKind sh:IRI ;
             sh:path ns1:profileConformance ;
-        ] ,
-        [
-            sh:class ns1:Element ;
-            sh:nodeKind sh:IRI ;
-            sh:path ns1:rootElement ;
-        ] ,
-        [
-            sh:class ns1:Element ;
-            sh:nodeKind sh:IRI ;
-            sh:path ns1:element ;
         ] ;
 .
 
@@ -7190,18 +7190,18 @@ ns1:ElementMap
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property 
         [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:key ;
-        ] ,
-        [
             sh:class ns1:Element ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path ns1:elementValue ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:key ;
         ] ;
 .
 
@@ -7216,9 +7216,8 @@ external to that SpdxDocument."""@en ;
         [
             sh:datatype xsd:anyURI ;
             sh:maxCount 1 ;
-            sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path ns1:externalSpdxId ;
+            sh:path ns1:locationHint ;
         ] ,
         [
             sh:class ns1:Artifact ;
@@ -7227,15 +7226,16 @@ external to that SpdxDocument."""@en ;
             sh:path ns1:definingArtifact ;
         ] ,
         [
+            sh:datatype xsd:anyURI ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:externalSpdxId ;
+        ] ,
+        [
             sh:class ns1:IntegrityMethod ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:path ns1:verifiedUsing ;
-        ] ,
-        [
-            sh:datatype xsd:anyURI ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:locationHint ;
         ] ;
 .
 
@@ -7247,6 +7247,13 @@ ns1:Hash
     rdfs:subClassOf ns1:IntegrityMethod ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property 
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:hashValue ;
+        ] ,
         [
             sh:class ns1:HashAlgorithm ;
             sh:in (
@@ -7277,13 +7284,6 @@ ns1:Hash
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path ns1:algorithm ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:hashValue ;
         ] ;
 .
 
@@ -7351,15 +7351,14 @@ ns1:Role
     sh:nodeKind sh:IRI ;
     sh:property 
         [
+            sh:class ns1:DefinedType ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path ns1:referenceSpecification ;
+        ] ,
+        [
             sh:datatype xsd:string ;
             sh:nodeKind sh:Literal ;
             sh:path ns1:authorization ;
-        ] ,
-        [
-            sh:class ns1:Requirement ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:path ns1:roleQualification ;
         ] ,
         [
             sh:class ns1:Requirement ;
@@ -7367,9 +7366,10 @@ ns1:Role
             sh:path ns1:responsibility ;
         ] ,
         [
-            sh:class ns1:DefinedType ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path ns1:referenceSpecification ;
+            sh:class ns1:Requirement ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ns1:roleQualification ;
         ] ;
 .
 
@@ -7449,6 +7449,22 @@ ExpandedLicensing profile."""@en ;
     sh:nodeKind sh:IRI ;
     sh:property 
         [
+            sh:datatype xsd:string ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/FunctionalSafety/verificationPrecondition> ;
+        ] ,
+        [
+            sh:class ns1:ExternalIdentifier ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path <https://spdx.org/rdf/3/terms/FunctionalSafety/verificationUID> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/FunctionalSafety/verificationPostcondition> ;
+        ] ,
+        [
             sh:class <https://spdx.org/rdf/3/terms/FunctionalSafety/VerificationType> ;
             sh:in (
                 <https://spdx.org/rdf/3/terms/FunctionalSafety/VerificationType/analysis>
@@ -7462,22 +7478,6 @@ ExpandedLicensing profile."""@en ;
             ) ;
             sh:nodeKind sh:IRI ;
             sh:path <https://spdx.org/rdf/3/terms/FunctionalSafety/verificationMethod> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/FunctionalSafety/verificationPostcondition> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/FunctionalSafety/verificationPrecondition> ;
-        ] ,
-        [
-            sh:class ns1:ExternalIdentifier ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/FunctionalSafety/verificationUID> ;
         ] ,
         [
             sh:datatype xsd:string ;
@@ -7497,8 +7497,9 @@ ExpandedLicensing profile."""@en ;
         [
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
+            sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path ns1:comment ;
+            sh:path <https://spdx.org/rdf/3/terms/Operations/exportClassification> ;
         ] ,
         [
             sh:class ns1:Specification ;
@@ -7506,6 +7507,14 @@ ExpandedLicensing profile."""@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path <https://spdx.org/rdf/3/terms/Operations/exportControlSpecification> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Operations/exportingCountry> ;
+            sh:pattern "^[A-Z]{3}$" ;
         ] ,
         [
             sh:datatype xsd:positiveInteger ;
@@ -7516,17 +7525,8 @@ ExpandedLicensing profile."""@en ;
         [
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
-            sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Operations/exportClassification> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Operations/exportingCountry> ;
-            sh:pattern "^[A-Z]{3}$" ;
+            sh:path ns1:comment ;
         ] ;
 .
 
@@ -7539,6 +7539,29 @@ ExpandedLicensing profile."""@en ;
     sh:nodeKind sh:IRI ;
     sh:property 
         [
+            sh:class ns1:ExternalRef ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path <https://spdx.org/rdf/3/terms/Operations/projectCharter> ;
+        ] ,
+        [
+            sh:class ns1:Specification ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://spdx.org/rdf/3/terms/Operations/participationAgreement> ;
+        ] ,
+        [
+            sh:class ns1:DefinedProcess ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://spdx.org/rdf/3/terms/Operations/contributionProcess> ;
+        ] ,
+        [
+            sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:endTime ;
+            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
+        ] ,
+        [
             sh:datatype xsd:dateTimeStamp ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
@@ -7547,11 +7570,25 @@ ExpandedLicensing profile."""@en ;
             sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
         ] ,
         [
-            sh:datatype xsd:dateTimeStamp ;
+            sh:datatype xsd:anyURI ;
             sh:maxCount 1 ;
+            sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path ns1:endTime ;
-            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
+            sh:path <https://spdx.org/rdf/3/terms/Operations/projectContract> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Operations/projectTitle> ;
+        ] ,
+        [
+            sh:class ns1:Agent ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://spdx.org/rdf/3/terms/Operations/projectOwner> ;
         ] ,
         [
             sh:datatype xsd:anyURI ;
@@ -7567,45 +7604,8 @@ ExpandedLicensing profile."""@en ;
         ] ,
         [
             sh:class ns1:Agent ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Operations/projectOwner> ;
-        ] ,
-        [
-            sh:class ns1:DefinedProcess ;
-            sh:nodeKind sh:IRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Operations/contributionProcess> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Operations/projectTitle> ;
-        ] ,
-        [
-            sh:datatype xsd:anyURI ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Operations/projectContract> ;
-        ] ,
-        [
-            sh:class ns1:Agent ;
             sh:nodeKind sh:IRI ;
             sh:path <https://spdx.org/rdf/3/terms/Operations/projectSponsor> ;
-        ] ,
-        [
-            sh:class ns1:Specification ;
-            sh:nodeKind sh:IRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Operations/participationAgreement> ;
-        ] ,
-        [
-            sh:class ns1:ExternalRef ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Operations/projectCharter> ;
         ] ;
 .
 
@@ -7630,6 +7630,13 @@ ExpandedLicensing profile."""@en ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property 
         [
+            sh:datatype xsd:anyURI ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Software/contentIdentifierValue> ;
+        ] ,
+        [
             sh:class <https://spdx.org/rdf/3/terms/Software/ContentIdentifierType> ;
             sh:in (
                 <https://spdx.org/rdf/3/terms/Software/ContentIdentifierType/gitoid>
@@ -7639,13 +7646,6 @@ ExpandedLicensing profile."""@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path <https://spdx.org/rdf/3/terms/Software/contentIdentifierType> ;
-        ] ,
-        [
-            sh:datatype xsd:anyURI ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Software/contentIdentifierValue> ;
         ] ;
 .
 
@@ -7687,18 +7687,6 @@ software."""@en ;
     sh:nodeKind sh:IRI ;
     sh:property 
         [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:version ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Software/sourceInfo> ;
-        ] ,
-        [
             sh:datatype xsd:anyURI ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
@@ -7711,10 +7699,22 @@ software."""@en ;
             sh:path <https://spdx.org/rdf/3/terms/Software/packageVersion> ;
         ] ,
         [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Software/sourceInfo> ;
+        ] ,
+        [
             sh:datatype xsd:anyURI ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:path <https://spdx.org/rdf/3/terms/Software/packageUrl> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:version ;
         ] ;
 .
 
@@ -7757,22 +7757,9 @@ becomes applicable, or becomes valid."""@en ;
     sh:nodeKind sh:IRI ;
     sh:property 
         [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Hardware/serialNumber> ;
-        ] ,
-        [
-            sh:class ns1:DefinedType ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Hardware/hazard> ;
-        ] ,
-        [
-            sh:class ns1:Agent ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
+            sh:class ns1:Specification ;
             sh:nodeKind sh:IRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Hardware/productAgent> ;
+            sh:path ns1:additionalInformationSpecification ;
         ] ,
         [
             sh:datatype xsd:string ;
@@ -7781,34 +7768,21 @@ becomes applicable, or becomes valid."""@en ;
             sh:path ns1:version ;
         ] ,
         [
-            sh:message "https://spdx.org/rdf/3/terms/Hardware/Hardware is an abstract class and should not be instantiated directly. Instantiate a subclass instead."@en ;
-            sh:not
-                [
-                    sh:hasValue <https://spdx.org/rdf/3/terms/Hardware/Hardware> ;
-                ] ;
-            sh:path rdf:type ;
-        ] ,
-        [
             sh:class ns1:DefinedType ;
             sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Hardware/category> ;
-        ] ,
-        [
-            sh:datatype xsd:dateTimeStamp ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Hardware/releaseDate> ;
-            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
-        ] ,
-        [
-            sh:class ns1:Specification ;
-            sh:nodeKind sh:IRI ;
-            sh:path ns1:additionalInformationSpecification ;
+            sh:path <https://spdx.org/rdf/3/terms/Hardware/hazard> ;
         ] ,
         [
             sh:class ns1:DictionaryEntry ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:path ns1:additionalInformation ;
+        ] ,
+        [
+            sh:class ns1:Agent ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://spdx.org/rdf/3/terms/Hardware/productAgent> ;
         ] ,
         [
             sh:datatype xsd:string ;
@@ -7822,6 +7796,32 @@ becomes applicable, or becomes valid."""@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:path <https://spdx.org/rdf/3/terms/Hardware/partNumber> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Hardware/serialNumber> ;
+        ] ,
+        [
+            sh:message "https://spdx.org/rdf/3/terms/Hardware/Hardware is an abstract class and should not be instantiated directly. Instantiate a subclass instead."@en ;
+            sh:not
+                [
+                    sh:hasValue <https://spdx.org/rdf/3/terms/Hardware/Hardware> ;
+                ] ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Hardware/releaseDate> ;
+            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
+        ] ,
+        [
+            sh:class ns1:DefinedType ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path <https://spdx.org/rdf/3/terms/Hardware/category> ;
         ] ;
 .
 
@@ -7843,78 +7843,6 @@ becomes applicable, or becomes valid."""@en ;
     rdfs:subClassOf ns1:Artifact ;
     sh:nodeKind sh:IRI ;
     sh:property 
-        [
-            sh:datatype xsd:string ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Software/attributionText> ;
-        ] ,
-        [
-            sh:datatype xsd:anyURI ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Software/downloadLocation> ;
-        ] ,
-        [
-            sh:class <https://spdx.org/rdf/3/terms/Software/ContentIdentifier> ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Software/contentIdentifier> ;
-        ] ,
-        [
-            sh:message "https://spdx.org/rdf/3/terms/Software/SoftwareArtifact is an abstract class and should not be instantiated directly. Instantiate a subclass instead."@en ;
-            sh:not
-                [
-                    sh:hasValue <https://spdx.org/rdf/3/terms/Software/SoftwareArtifact> ;
-                ] ;
-            sh:path rdf:type ;
-        ] ,
-        [
-            sh:class <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose> ;
-            sh:in (
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/application>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/archive>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/bom>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/configuration>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/container>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/data>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/device>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/diskImage>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/deviceDriver>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/documentation>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/evidence>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/executable>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/file>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/filesystemImage>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/firmware>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/framework>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/install>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/library>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/manifest>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/model>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/module>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/operatingSystem>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/other>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/patch>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/platform>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/requirement>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/source>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/specification>
-                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/test>
-            ) ;
-            sh:nodeKind sh:IRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Software/additionalPurpose> ;
-        ] ,
-        [
-            sh:datatype xsd:nonNegativeInteger ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Software/byteSize> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Software/copyrightText> ;
-        ] ,
         [
             sh:class <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose> ;
             sh:in (
@@ -7953,14 +7881,86 @@ becomes applicable, or becomes valid."""@en ;
             sh:path <https://spdx.org/rdf/3/terms/Software/primaryPurpose> ;
         ] ,
         [
-            sh:class ns1:Specification ;
-            sh:nodeKind sh:IRI ;
-            sh:path ns1:additionalInformationSpecification ;
+            sh:datatype xsd:anyURI ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Software/downloadLocation> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Software/copyrightText> ;
+        ] ,
+        [
+            sh:datatype xsd:nonNegativeInteger ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Software/byteSize> ;
         ] ,
         [
             sh:class ns1:DictionaryEntry ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:path ns1:additionalInformation ;
+        ] ,
+        [
+            sh:class <https://spdx.org/rdf/3/terms/Software/ContentIdentifier> ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path <https://spdx.org/rdf/3/terms/Software/contentIdentifier> ;
+        ] ,
+        [
+            sh:class ns1:Specification ;
+            sh:nodeKind sh:IRI ;
+            sh:path ns1:additionalInformationSpecification ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Software/attributionText> ;
+        ] ,
+        [
+            sh:class <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose> ;
+            sh:in (
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/application>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/archive>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/bom>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/configuration>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/container>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/data>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/device>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/diskImage>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/deviceDriver>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/documentation>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/evidence>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/executable>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/file>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/filesystemImage>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/firmware>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/framework>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/install>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/library>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/manifest>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/model>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/module>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/operatingSystem>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/other>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/patch>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/platform>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/requirement>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/source>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/specification>
+                <https://spdx.org/rdf/3/terms/Software/SoftwarePurpose/test>
+            ) ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://spdx.org/rdf/3/terms/Software/additionalPurpose> ;
+        ] ,
+        [
+            sh:message "https://spdx.org/rdf/3/terms/Software/SoftwareArtifact is an abstract class and should not be instantiated directly. Instantiate a subclass instead."@en ;
+            sh:not
+                [
+                    sh:hasValue <https://spdx.org/rdf/3/terms/Software/SoftwareArtifact> ;
+                ] ;
+            sh:path rdf:type ;
         ] ;
 .
 
@@ -8015,8 +8015,9 @@ ns1:ExternalRef
     sh:property 
         [
             sh:datatype xsd:string ;
+            sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path ns1:locator ;
+            sh:path ns1:comment ;
         ] ,
         [
             sh:datatype xsd:string ;
@@ -8024,12 +8025,6 @@ ns1:ExternalRef
             sh:nodeKind sh:Literal ;
             sh:path ns1:contentType ;
             sh:pattern "^[^\\/]+\\/[^\\/]+$" ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:comment ;
         ] ,
         [
             sh:class ns1:ExternalRefType ;
@@ -8086,6 +8081,11 @@ ns1:ExternalRef
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path ns1:externalRefType ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:locator ;
         ] ;
 .
 
@@ -8101,14 +8101,14 @@ ns1:PositiveIntegerRange
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path ns1:endIntegerRange ;
+            sh:path ns1:beginIntegerRange ;
         ] ,
         [
             sh:datatype xsd:positiveInteger ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path ns1:beginIntegerRange ;
+            sh:path ns1:endIntegerRange ;
         ] ;
 .
 
@@ -8126,24 +8126,16 @@ ns1:Requirement
     sh:nodeKind sh:IRI ;
     sh:property 
         [
-            sh:class ns1:LifecycleScopeType ;
-            sh:in (
-                <https://spdx.org/rdf/3/terms/Core/LifecycleScopeType/design>
-                <https://spdx.org/rdf/3/terms/Core/LifecycleScopeType/development>
-                <https://spdx.org/rdf/3/terms/Core/LifecycleScopeType/build>
-                <https://spdx.org/rdf/3/terms/Core/LifecycleScopeType/test>
-                <https://spdx.org/rdf/3/terms/Core/LifecycleScopeType/runtime>
-                <https://spdx.org/rdf/3/terms/Core/LifecycleScopeType/decommission>
-                <https://spdx.org/rdf/3/terms/Core/LifecycleScopeType/update>
-                <https://spdx.org/rdf/3/terms/Core/LifecycleScopeType/other>
-            ) ;
-            sh:nodeKind sh:IRI ;
-            sh:path ns1:devLifecycleStage ;
-        ] ,
-        [
             sh:datatype xsd:string ;
             sh:nodeKind sh:Literal ;
             sh:path ns1:rationale ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:requirementStatement ;
         ] ,
         [
             sh:class ns1:RequirementStatusType ;
@@ -8159,17 +8151,25 @@ ns1:Requirement
             sh:path ns1:requirementStatus ;
         ] ,
         [
+            sh:class ns1:LifecycleScopeType ;
+            sh:in (
+                <https://spdx.org/rdf/3/terms/Core/LifecycleScopeType/design>
+                <https://spdx.org/rdf/3/terms/Core/LifecycleScopeType/development>
+                <https://spdx.org/rdf/3/terms/Core/LifecycleScopeType/build>
+                <https://spdx.org/rdf/3/terms/Core/LifecycleScopeType/test>
+                <https://spdx.org/rdf/3/terms/Core/LifecycleScopeType/runtime>
+                <https://spdx.org/rdf/3/terms/Core/LifecycleScopeType/decommission>
+                <https://spdx.org/rdf/3/terms/Core/LifecycleScopeType/update>
+                <https://spdx.org/rdf/3/terms/Core/LifecycleScopeType/other>
+            ) ;
+            sh:nodeKind sh:IRI ;
+            sh:path ns1:devLifecycleStage ;
+        ] ,
+        [
             sh:class ns1:ExternalIdentifier ;
             sh:maxCount 1 ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:path ns1:requirementUID ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:requirementStatement ;
         ] ;
 .
 
@@ -8228,45 +8228,6 @@ justification or reasoning for an associated element, decision, or process."""@e
     sh:nodeKind sh:IRI ;
     sh:property 
         [
-            sh:message "https://spdx.org/rdf/3/terms/ExpandedLicensing/License is an abstract class and should not be instantiated directly. Instantiate a subclass instead."@en ;
-            sh:not
-                [
-                    sh:hasValue <https://spdx.org/rdf/3/terms/ExpandedLicensing/License> ;
-                ] ;
-            sh:path rdf:type ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/SimpleLicensing/licenseText> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/licenseXml> ;
-        ] ,
-        [
-            sh:datatype xsd:boolean ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/isFsfLibre> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/standardLicenseTemplate> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/standardLicenseHeader> ;
-        ] ,
-        [
             sh:datatype xsd:boolean ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
@@ -8279,15 +8240,54 @@ justification or reasoning for an associated element, decision, or process."""@e
             sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/obsoletedBy> ;
         ] ,
         [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/licenseXml> ;
+        ] ,
+        [
+            sh:datatype xsd:anyURI ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/seeAlso> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/standardLicenseHeader> ;
+        ] ,
+        [
+            sh:message "https://spdx.org/rdf/3/terms/ExpandedLicensing/License is an abstract class and should not be instantiated directly. Instantiate a subclass instead."@en ;
+            sh:not
+                [
+                    sh:hasValue <https://spdx.org/rdf/3/terms/ExpandedLicensing/License> ;
+                ] ;
+            sh:path rdf:type ;
+        ] ,
+        [
             sh:datatype xsd:boolean ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/isDeprecatedLicenseId> ;
         ] ,
         [
-            sh:datatype xsd:anyURI ;
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/seeAlso> ;
+            sh:path <https://spdx.org/rdf/3/terms/SimpleLicensing/licenseText> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/standardLicenseTemplate> ;
+        ] ,
+        [
+            sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/isFsfLibre> ;
         ] ;
 .
 
@@ -8301,10 +8301,28 @@ which is not itself a standalone License."""@en ;
     sh:nodeKind sh:IRI ;
     sh:property 
         [
+            sh:datatype xsd:anyURI ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/seeAlso> ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/additionText> ;
+        ] ,
+        [
+            sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/isDeprecatedAdditionId> ;
+        ] ,
+        [
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/standardAdditionTemplate> ;
+            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/obsoletedBy> ;
         ] ,
         [
             sh:message "https://spdx.org/rdf/3/terms/ExpandedLicensing/LicenseAddition is an abstract class and should not be instantiated directly. Instantiate a subclass instead."@en ;
@@ -8321,28 +8339,10 @@ which is not itself a standalone License."""@en ;
             sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/licenseXml> ;
         ] ,
         [
-            sh:datatype xsd:boolean ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/isDeprecatedAdditionId> ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/additionText> ;
-        ] ,
-        [
-            sh:datatype xsd:anyURI ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/seeAlso> ;
-        ] ,
-        [
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/obsoletedBy> ;
+            sh:path <https://spdx.org/rdf/3/terms/ExpandedLicensing/standardAdditionTemplate> ;
         ] ;
 .
 
@@ -8370,14 +8370,14 @@ which is not itself a standalone License."""@en ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Hardware/xAxisLength> ;
+            sh:path <https://spdx.org/rdf/3/terms/Hardware/zAxisLength> ;
         ] ,
         [
             sh:class ns1:UnitOfMeasure ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path <https://spdx.org/rdf/3/terms/Hardware/zAxisLength> ;
+            sh:path <https://spdx.org/rdf/3/terms/Hardware/xAxisLength> ;
         ] ;
 .
 
@@ -8395,18 +8395,18 @@ which is not itself a standalone License."""@en ;
     sh:nodeKind sh:IRI ;
     sh:property 
         [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Security/vexVersion> ;
+        ] ,
+        [
             sh:message "https://spdx.org/rdf/3/terms/Security/VexVulnAssessmentRelationship is an abstract class and should not be instantiated directly. Instantiate a subclass instead."@en ;
             sh:not
                 [
                     sh:hasValue <https://spdx.org/rdf/3/terms/Security/VexVulnAssessmentRelationship> ;
                 ] ;
             sh:path rdf:type ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Security/vexVersion> ;
         ] ,
         [
             sh:datatype xsd:string ;
@@ -8533,13 +8533,6 @@ used for measurement."""@en ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property 
         [
-            sh:datatype xsd:decimal ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/AI/energyQuantity> ;
-        ] ,
-        [
             sh:class <https://spdx.org/rdf/3/terms/AI/EnergyUnitType> ;
             sh:in (
                 <https://spdx.org/rdf/3/terms/AI/EnergyUnitType/kilowattHour>
@@ -8550,6 +8543,13 @@ used for measurement."""@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path <https://spdx.org/rdf/3/terms/AI/energyUnit> ;
+        ] ,
+        [
+            sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/AI/energyQuantity> ;
         ] ;
 .
 
@@ -8567,16 +8567,6 @@ ns1:Action
     sh:nodeKind sh:IRI ;
     sh:property 
         [
-            sh:class ns1:DictionaryEntry ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path ns1:additionalInformation ;
-        ] ,
-        [
-            sh:class ns1:Location ;
-            sh:nodeKind sh:IRI ;
-            sh:path ns1:actionLocation ;
-        ] ,
-        [
             sh:datatype xsd:dateTimeStamp ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
@@ -8584,9 +8574,9 @@ ns1:Action
             sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
         ] ,
         [
-            sh:class ns1:Specification ;
-            sh:nodeKind sh:IRI ;
-            sh:path ns1:additionalInformationSpecification ;
+            sh:class ns1:DictionaryEntry ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path ns1:additionalInformation ;
         ] ,
         [
             sh:message "https://spdx.org/rdf/3/terms/Core/Action is an abstract class and should not be instantiated directly. Instantiate a subclass instead."@en ;
@@ -8597,11 +8587,21 @@ ns1:Action
             sh:path rdf:type ;
         ] ,
         [
+            sh:class ns1:Specification ;
+            sh:nodeKind sh:IRI ;
+            sh:path ns1:additionalInformationSpecification ;
+        ] ,
+        [
             sh:datatype xsd:dateTimeStamp ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:path ns1:endTime ;
             sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
+        ] ,
+        [
+            sh:class ns1:Location ;
+            sh:nodeKind sh:IRI ;
+            sh:path ns1:actionLocation ;
         ] ;
 .
 
@@ -8613,18 +8613,18 @@ ns1:IntegrityMethod
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property 
         [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:comment ;
+        ] ,
+        [
             sh:message "https://spdx.org/rdf/3/terms/Core/IntegrityMethod is an abstract class and should not be instantiated directly. Instantiate a subclass instead."@en ;
             sh:not
                 [
                     sh:hasValue ns1:IntegrityMethod ;
                 ] ;
             sh:path rdf:type ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:comment ;
         ] ;
 .
 
@@ -8636,17 +8636,6 @@ ns1:Relationship
     rdfs:subClassOf ns1:Element ;
     sh:nodeKind sh:IRI ;
     sh:property 
-        [
-            sh:class ns1:RelationshipCompleteness ;
-            sh:in (
-                <https://spdx.org/rdf/3/terms/Core/RelationshipCompleteness/incomplete>
-                <https://spdx.org/rdf/3/terms/Core/RelationshipCompleteness/complete>
-                <https://spdx.org/rdf/3/terms/Core/RelationshipCompleteness/noAssertion>
-            ) ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:path ns1:completeness ;
-        ] ,
         [
             sh:class ns1:RelationshipType ;
             sh:in (
@@ -8741,16 +8730,28 @@ ns1:Relationship
             sh:path ns1:relationshipType ;
         ] ,
         [
-            sh:class ns1:Element ;
-            sh:minCount 1 ;
+            sh:class ns1:RelationshipCompleteness ;
+            sh:in (
+                <https://spdx.org/rdf/3/terms/Core/RelationshipCompleteness/incomplete>
+                <https://spdx.org/rdf/3/terms/Core/RelationshipCompleteness/complete>
+                <https://spdx.org/rdf/3/terms/Core/RelationshipCompleteness/noAssertion>
+            ) ;
+            sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
-            sh:path ns1:to ;
+            sh:path ns1:completeness ;
         ] ,
         [
             sh:datatype xsd:dateTimeStamp ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:path ns1:endTime ;
+            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
+        ] ,
+        [
+            sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:startTime ;
             sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
         ] ,
         [
@@ -8761,78 +8762,31 @@ ns1:Relationship
             sh:path ns1:from ;
         ] ,
         [
-            sh:datatype xsd:dateTimeStamp ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:startTime ;
-            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
+            sh:class ns1:Element ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ns1:to ;
         ] ;
     sh:sparql 
         [
             a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasResolution, from must be a ResolutionAction" ;
+            sh:message "When relationship is createdBy, from must be an Action or DefinedProcess" ;
             sh:select """BASE <https://spdx.org/rdf/3/terms/>
 SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasResolution> .
+    $this <Core/relationshipType> <Core/RelationshipType/createdBy> .
     $this <Core/from> ?from .
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <SupplyChain/ResolutionAction> }
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/Action> }
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/DefinedProcess> }
 }""" ;
         ] ,
         [
             a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasAssessmentFor, from must be a Vulnerability" ;
+            sh:message "When relationship is hasContactPoint, to must be an Agent" ;
             sh:select """BASE <https://spdx.org/rdf/3/terms/>
 SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasAssessmentFor> .
-    $this <Core/from> ?from .
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Security/Vulnerability> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasTest, class must be LifecycleScopedRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasTest> .
-    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasInstall, to must be an Artifact" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasInstall> .
+    $this <Core/relationshipType> <Core/RelationshipType/hasContactPoint> .
     $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Artifact> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is resolved, from must be a ResolutionAction" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/resolved> .
-    $this <Core/from> ?from .
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <SupplyChain/ResolutionAction> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is fixedIn, class must be VexFixedVulnAssessmentRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/fixedIn> .
-    FILTER NOT EXISTS { $this rdf:type <Security/VexFixedVulnAssessmentRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is invokedBy, class must be LifecycleScopedRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/invokedBy> .
-    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Agent> }
 }""" ;
         ] ,
         [
@@ -8847,226 +8801,12 @@ SELECT $this WHERE {
         ] ,
         [
             a sh:SPARQLConstraint ;
-            sh:message "When relationship is resolved, to must be an OutOfSpecAction" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/resolved> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <SupplyChain/OutOfSpecAction> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is performedBy, to must be an Agent" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/performedBy> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Agent> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is performedBy, from must be an Action or a Relationship of type hasInstall or hasUninstall" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/performedBy> .
-    $this <Core/from> ?from .
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/Action> }
-    FILTER NOT EXISTS { ?from <Core/relationshipType> <Core/RelationshipType/hasInstall> }
-    FILTER NOT EXISTS { ?from <Core/relationshipType> <Core/RelationshipType/hasUninstall> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasHost, class must be LifecycleScopedRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasHost> .
-    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is coordinatedBy, from must be a Vulnerability" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/coordinatedBy> .
-    $this <Core/from> ?from .
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Security/Vulnerability> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is providesSupportFor, to must be an Artifact" ;
+            sh:message "When relationship is providesSupportFor, from must be an Agent" ;
             sh:select """BASE <https://spdx.org/rdf/3/terms/>
 SELECT $this WHERE {
     $this <Core/relationshipType> <Core/RelationshipType/providesSupportFor> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Artifact> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasPrerequisite, class must be LifecycleScopedRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasPrerequisite> .
-    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is tracedToDetail, from must be a Requirement" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/tracedToDetail> .
     $this <Core/from> ?from .
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/Requirement> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is republishedBy, to must be an Agent" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/republishedBy> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Agent> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is underInvestigationFor, class must be VexUnderInvestigationVulnAssessmentRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/underInvestigationFor> .
-    FILTER NOT EXISTS { $this rdf:type <Security/VexUnderInvestigationVulnAssessmentRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is usesTool, class must be LifecycleScopedRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/usesTool> .
-    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasStaticLink, class must be LifecycleScopedRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasStaticLink> .
-    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is reportedBy, to must be an Agent" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/reportedBy> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Agent> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is reportedBy, from must be a Vulnerability" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/reportedBy> .
-    $this <Core/from> ?from .
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Security/Vulnerability> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is configures, class must be LifecycleScopedRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/configures> .
-    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is invokedBy, to must be an Agent" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/invokedBy> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Agent> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasOptionalDependency, class must be LifecycleScopedRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasOptionalDependency> .
-    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is foundBy, to must be an Agent" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/foundBy> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Agent> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is exploitCreatedBy, to must be an Agent" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/exploitCreatedBy> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Agent> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is fixedBy, from must be a Vulnerability" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/fixedBy> .
-    $this <Core/from> ?from .
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Security/Vulnerability> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasUninstall, class must be LifecycleScopedRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasUninstall> .
-    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is createdBy, to must be an Agent" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/createdBy> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Agent> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is serializedInArtifact, from must be a SpdxDocument" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/serializedInArtifact> .
-    $this <Core/from> ?from .
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/SpdxDocument> }
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/Agent> }
 }""" ;
         ] ,
         [
@@ -9081,23 +8821,12 @@ SELECT $this WHERE {
         ] ,
         [
             a sh:SPARQLConstraint ;
-            sh:message "When relationship is providesSupportFor, from must be an Agent" ;
+            sh:message "When relationship is tracedToDetail, from must be a Requirement" ;
             sh:select """BASE <https://spdx.org/rdf/3/terms/>
 SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/providesSupportFor> .
+    $this <Core/relationshipType> <Core/RelationshipType/tracedToDetail> .
     $this <Core/from> ?from .
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/Agent> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is conformsTo, to must be an Assumption or Specification" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/conformsTo> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <FunctionalSafety/Assumption> }
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Specification> }
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/Requirement> }
 }""" ;
         ] ,
         [
@@ -9114,43 +8843,22 @@ SELECT $this WHERE {
         ] ,
         [
             a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasSpecification, class must be LifecycleScopedRelationship" ;
+            sh:message "When relationship is reportedBy, to must be an Agent" ;
             sh:select """BASE <https://spdx.org/rdf/3/terms/>
 SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasSpecification> .
-    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
+    $this <Core/relationshipType> <Core/RelationshipType/reportedBy> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Agent> }
 }""" ;
         ] ,
         [
             a sh:SPARQLConstraint ;
-            sh:message "When relationship is dependsOn, class must be LifecycleScopedRelationship" ;
+            sh:message "When relationship is fixedBy, from must be a Vulnerability" ;
             sh:select """BASE <https://spdx.org/rdf/3/terms/>
 SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/dependsOn> .
-    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is publishedBy, from must be a Vulnerability" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/publishedBy> .
+    $this <Core/relationshipType> <Core/RelationshipType/fixedBy> .
     $this <Core/from> ?from .
     FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Security/Vulnerability> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is delegatedTo, to must be a Relationship whose relationshipType is invokedBy" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/delegatedTo> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS {
-        ?to rdf:type/rdfs:subClassOf* <Core/Relationship> .
-        ?to <Core/relationshipType> <Core/RelationshipType/invokedBy> .
-    }
 }""" ;
         ] ,
         [
@@ -9165,12 +8873,425 @@ SELECT $this WHERE {
         ] ,
         [
             a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasContactPoint, to must be an Agent" ;
+            sh:message "When relationship is hasStaticLink, class must be LifecycleScopedRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasStaticLink> .
+    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasDeclaredLicense, to must be an AnyLicenseInfo" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasDeclaredLicense> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <SimpleLicensing/AnyLicenseInfo> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is republishedBy, to must be an Agent" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/republishedBy> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Agent> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is dependsOn, class must be LifecycleScopedRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/dependsOn> .
+    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasSpecification, class must be LifecycleScopedRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasSpecification> .
+    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is coordinatedBy, from must be a Vulnerability" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/coordinatedBy> .
+    $this <Core/from> ?from .
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Security/Vulnerability> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is conformsTo, to must be an Assumption or Specification" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/conformsTo> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <FunctionalSafety/Assumption> }
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Specification> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is usesTool, class must be LifecycleScopedRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/usesTool> .
+    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is configures, class must be LifecycleScopedRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/configures> .
+    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is providesSupportFor, class must be SupportRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/providesSupportFor> .
+    FILTER NOT EXISTS { $this rdf:type <Core/SupportRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is createdBy, to must be an Agent" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/createdBy> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Agent> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is implementedBy, from must be a Requirement" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/implementedBy> .
+    $this <Core/from> ?from .
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/Requirement> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasRequirement, class must be LifecycleScopedRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasRequirement> .
+    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is underInvestigationFor, class must be VexUnderInvestigationVulnAssessmentRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/underInvestigationFor> .
+    FILTER NOT EXISTS { $this rdf:type <Security/VexUnderInvestigationVulnAssessmentRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is verifiedBy, to must be a RequirementVerification" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/verifiedBy> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <FunctionalSafety/RequirementVerification> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasOptionalDependency, class must be LifecycleScopedRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasOptionalDependency> .
+    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is runsOn, class must be LifecycleScopedRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/runsOn> .
+    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is fixedBy, to must be an Agent" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/fixedBy> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Agent> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is providesSupportFor, to must be an Artifact" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/providesSupportFor> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Artifact> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasInstall, to must be an Artifact" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasInstall> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Artifact> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasAssessmentFor, class must be VulnAssessmentRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasAssessmentFor> .
+    FILTER NOT EXISTS { $this rdf:type <Security/VulnAssessmentRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasContactPoint, class must be ContactPointRelationship" ;
             sh:select """BASE <https://spdx.org/rdf/3/terms/>
 SELECT $this WHERE {
     $this <Core/relationshipType> <Core/RelationshipType/hasContactPoint> .
+    FILTER NOT EXISTS { $this rdf:type <Core/ContactPointRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is affects, from must be a Vulnerability, Action, or DefinedProcess" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/affects> .
+    $this <Core/from> ?from .
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Security/Vulnerability> }
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/Action> }
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/DefinedProcess> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasPrerequisite, class must be LifecycleScopedRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasPrerequisite> .
+    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is invokedBy, class must be LifecycleScopedRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/invokedBy> .
+    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is resolved, from must be a ResolutionAction" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/resolved> .
+    $this <Core/from> ?from .
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <SupplyChain/ResolutionAction> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasRoleIn, class must be RoleRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasRoleIn> .
+    FILTER NOT EXISTS { $this rdf:type <Core/RoleRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is fixedIn, from must be a Vulnerability" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/fixedIn> .
+    $this <Core/from> ?from .
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Security/Vulnerability> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is foundBy, to must be an Agent" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/foundBy> .
     $this <Core/to> ?to .
     FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Agent> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasHost, from must be a Build" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasHost> .
+    $this <Core/from> ?from .
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Build/Build> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasInstall, class must be LifecycleScopedRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasInstall> .
+    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasAssessmentFor, from must be a Vulnerability" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasAssessmentFor> .
+    $this <Core/from> ?from .
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Security/Vulnerability> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is exploitCreatedBy, to must be an Agent" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/exploitCreatedBy> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Agent> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is reportedBy, from must be a Vulnerability" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/reportedBy> .
+    $this <Core/from> ?from .
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Security/Vulnerability> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasHost, class must be LifecycleScopedRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasHost> .
+    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasUninstall, to must be an Artifact" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasUninstall> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Artifact> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is tracedToDetail, to must be a Requirement" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/tracedToDetail> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Requirement> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is serializedInArtifact, to must be an Artifact" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/serializedInArtifact> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Artifact> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is delegatedTo, class must be LifecycleScopedRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/delegatedTo> .
+    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is publishedBy, to must be an Agent" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/publishedBy> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Agent> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is doesNotAffect, class must be VexNotAffectedVulnAssessmentRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/doesNotAffect> .
+    FILTER NOT EXISTS { $this rdf:type <Security/VexNotAffectedVulnAssessmentRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is runsOn, to must be a Hardware" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/runsOn> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Hardware/Hardware> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasDynamicLink, class must be LifecycleScopedRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasDynamicLink> .
+    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasConcludedLicense, to must be an AnyLicenseInfo" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasConcludedLicense> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <SimpleLicensing/AnyLicenseInfo> }
 }""" ;
         ] ,
         [
@@ -9195,203 +9316,21 @@ SELECT $this WHERE {
         ] ,
         [
             a sh:SPARQLConstraint ;
-            sh:message "When relationship is serializedInArtifact, to must be an Artifact" ;
+            sh:message "When relationship is delegatedTo, from must be an Agent" ;
             sh:select """BASE <https://spdx.org/rdf/3/terms/>
 SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/serializedInArtifact> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Artifact> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is doesNotAffect, class must be VexNotAffectedVulnAssessmentRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/doesNotAffect> .
-    FILTER NOT EXISTS { $this rdf:type <Security/VexNotAffectedVulnAssessmentRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasRoleIn, class must be RoleRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasRoleIn> .
-    FILTER NOT EXISTS { $this rdf:type <Core/RoleRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasResolution, to must be an OutOfSpecAction" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasResolution> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <SupplyChain/OutOfSpecAction> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasUninstall, to must be an Artifact" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasUninstall> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Artifact> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is createdBy, from must be an Action or DefinedProcess" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/createdBy> .
+    $this <Core/relationshipType> <Core/RelationshipType/delegatedTo> .
     $this <Core/from> ?from .
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/Action> }
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/DefinedProcess> }
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/Agent> }
 }""" ;
         ] ,
         [
             a sh:SPARQLConstraint ;
-            sh:message "When relationship is implementedBy, from must be a Requirement" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/implementedBy> .
-    $this <Core/from> ?from .
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/Requirement> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasContactPoint, class must be ContactPointRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasContactPoint> .
-    FILTER NOT EXISTS { $this rdf:type <Core/ContactPointRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is publishedBy, to must be an Agent" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/publishedBy> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Agent> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is runsOn, class must be LifecycleScopedRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/runsOn> .
-    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasAssessmentFor, class must be VulnAssessmentRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasAssessmentFor> .
-    FILTER NOT EXISTS { $this rdf:type <Security/VulnAssessmentRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasProvidedDependency, class must be LifecycleScopedRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasProvidedDependency> .
-    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasRequirement, class must be LifecycleScopedRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasRequirement> .
-    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasDynamicLink, class must be LifecycleScopedRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasDynamicLink> .
-    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is fixedIn, from must be a Vulnerability" ;
+            sh:message "When relationship is fixedIn, class must be VexFixedVulnAssessmentRelationship" ;
             sh:select """BASE <https://spdx.org/rdf/3/terms/>
 SELECT $this WHERE {
     $this <Core/relationshipType> <Core/RelationshipType/fixedIn> .
-    $this <Core/from> ?from .
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Security/Vulnerability> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasConcludedLicense, to must be an AnyLicenseInfo" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasConcludedLicense> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <SimpleLicensing/AnyLicenseInfo> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasInstall, class must be LifecycleScopedRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasInstall> .
-    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is verifiedBy, to must be a RequirementVerification" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/verifiedBy> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <FunctionalSafety/RequirementVerification> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is tracedToDetail, to must be a Requirement" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/tracedToDetail> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Requirement> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is providesSupportFor, class must be SupportRelationship" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/providesSupportFor> .
-    FILTER NOT EXISTS { $this rdf:type <Core/SupportRelationship> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasDeclaredLicense, to must be an AnyLicenseInfo" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasDeclaredLicense> .
-    $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <SimpleLicensing/AnyLicenseInfo> }
+    FILTER NOT EXISTS { $this rdf:type <Security/VexFixedVulnAssessmentRelationship> }
 }""" ;
         ] ,
         [
@@ -9406,63 +9345,124 @@ SELECT $this WHERE {
         ] ,
         [
             a sh:SPARQLConstraint ;
-            sh:message "When relationship is fixedBy, to must be an Agent" ;
+            sh:message "When relationship is publishedBy, from must be a Vulnerability" ;
             sh:select """BASE <https://spdx.org/rdf/3/terms/>
 SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/fixedBy> .
+    $this <Core/relationshipType> <Core/RelationshipType/publishedBy> .
+    $this <Core/from> ?from .
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Security/Vulnerability> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is performedBy, from must be an Action or a Relationship of type hasInstall or hasUninstall" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/performedBy> .
+    $this <Core/from> ?from .
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/Action> }
+    FILTER NOT EXISTS { ?from <Core/relationshipType> <Core/RelationshipType/hasInstall> }
+    FILTER NOT EXISTS { ?from <Core/relationshipType> <Core/RelationshipType/hasUninstall> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is performedBy, to must be an Agent" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/performedBy> .
     $this <Core/to> ?to .
     FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Agent> }
 }""" ;
         ] ,
         [
             a sh:SPARQLConstraint ;
-            sh:message "When relationship is delegatedTo, class must be LifecycleScopedRelationship" ;
+            sh:message "When relationship is invokedBy, to must be an Agent" ;
             sh:select """BASE <https://spdx.org/rdf/3/terms/>
 SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/delegatedTo> .
+    $this <Core/relationshipType> <Core/RelationshipType/invokedBy> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Core/Agent> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is serializedInArtifact, from must be a SpdxDocument" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/serializedInArtifact> .
+    $this <Core/from> ?from .
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/SpdxDocument> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasTest, class must be LifecycleScopedRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasTest> .
     FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
 }""" ;
         ] ,
         [
             a sh:SPARQLConstraint ;
-            sh:message "When relationship is hasHost, from must be a Build" ;
+            sh:message "When relationship is hasProvidedDependency, class must be LifecycleScopedRelationship" ;
             sh:select """BASE <https://spdx.org/rdf/3/terms/>
 SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/hasHost> .
-    $this <Core/from> ?from .
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Build/Build> }
+    $this <Core/relationshipType> <Core/RelationshipType/hasProvidedDependency> .
+    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
 }""" ;
         ] ,
         [
             a sh:SPARQLConstraint ;
-            sh:message "When relationship is delegatedTo, from must be an Agent" ;
+            sh:message "When relationship is hasResolution, to must be an OutOfSpecAction" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasResolution> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <SupplyChain/OutOfSpecAction> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is resolved, to must be an OutOfSpecAction" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/resolved> .
+    $this <Core/to> ?to .
+    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <SupplyChain/OutOfSpecAction> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasUninstall, class must be LifecycleScopedRelationship" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasUninstall> .
+    FILTER NOT EXISTS { $this rdf:type <Core/LifecycleScopedRelationship> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is hasResolution, from must be a ResolutionAction" ;
+            sh:select """BASE <https://spdx.org/rdf/3/terms/>
+SELECT $this WHERE {
+    $this <Core/relationshipType> <Core/RelationshipType/hasResolution> .
+    $this <Core/from> ?from .
+    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <SupplyChain/ResolutionAction> }
+}""" ;
+        ] ,
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "When relationship is delegatedTo, to must be a Relationship whose relationshipType is invokedBy" ;
             sh:select """BASE <https://spdx.org/rdf/3/terms/>
 SELECT $this WHERE {
     $this <Core/relationshipType> <Core/RelationshipType/delegatedTo> .
-    $this <Core/from> ?from .
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/Agent> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is affects, from must be a Vulnerability, Action, or DefinedProcess" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/affects> .
-    $this <Core/from> ?from .
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Security/Vulnerability> }
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/Action> }
-    FILTER NOT EXISTS { ?from rdf:type/rdfs:subClassOf* <Core/DefinedProcess> }
-}""" ;
-        ] ,
-        [
-            a sh:SPARQLConstraint ;
-            sh:message "When relationship is runsOn, to must be a Hardware" ;
-            sh:select """BASE <https://spdx.org/rdf/3/terms/>
-SELECT $this WHERE {
-    $this <Core/relationshipType> <Core/RelationshipType/runsOn> .
     $this <Core/to> ?to .
-    FILTER NOT EXISTS { ?to rdf:type/rdfs:subClassOf* <Hardware/Hardware> }
+    FILTER NOT EXISTS {
+        ?to rdf:type/rdfs:subClassOf* <Core/Relationship> .
+        ?to <Core/relationshipType> <Core/RelationshipType/invokedBy> .
+    }
 }""" ;
         ] ;
 .
@@ -9500,18 +9500,10 @@ ns1:CreationInfo
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property 
         [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:comment ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
+            sh:class ns1:Agent ;
             sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:specVersion ;
-            sh:pattern "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))?$" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ns1:createdBy ;
         ] ,
         [
             sh:class ns1:Tool ;
@@ -9527,10 +9519,18 @@ ns1:CreationInfo
             sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
         ] ,
         [
-            sh:class ns1:Agent ;
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
             sh:minCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:path ns1:createdBy ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:specVersion ;
+            sh:pattern "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))?$" ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:comment ;
         ] ;
 .
 
@@ -9574,21 +9574,14 @@ ns1:DefinedType
             sh:datatype xsd:dateTimeStamp ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Security/publishedTime> ;
-            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
-        ] ,
-        [
-            sh:datatype xsd:dateTimeStamp ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path <https://spdx.org/rdf/3/terms/Security/withdrawnTime> ;
-            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
-        ] ,
-        [
-            sh:datatype xsd:dateTimeStamp ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
             sh:path <https://spdx.org/rdf/3/terms/Security/modifiedTime> ;
+            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
+        ] ,
+        [
+            sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Security/publishedTime> ;
             sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
         ] ,
         [
@@ -9598,6 +9591,13 @@ ns1:DefinedType
                     sh:hasValue <https://spdx.org/rdf/3/terms/Security/VulnAssessmentRelationship> ;
                 ] ;
             sh:path rdf:type ;
+        ] ,
+        [
+            sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path <https://spdx.org/rdf/3/terms/Security/withdrawnTime> ;
+            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
         ] ,
         [
             sh:class ns1:Artifact ;
@@ -9644,9 +9644,10 @@ ns1:DefinedProcess
     sh:nodeKind sh:IRI ;
     sh:property 
         [
-            sh:class ns1:Specification ;
-            sh:nodeKind sh:IRI ;
-            sh:path ns1:additionalInformationSpecification ;
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:rationale ;
         ] ,
         [
             sh:class ns1:ProcessReadinessType ;
@@ -9661,6 +9662,11 @@ ns1:DefinedProcess
             sh:path ns1:processReadiness ;
         ] ,
         [
+            sh:class ns1:Specification ;
+            sh:nodeKind sh:IRI ;
+            sh:path ns1:additionalInformationSpecification ;
+        ] ,
+        [
             sh:message "https://spdx.org/rdf/3/terms/Core/DefinedProcess is an abstract class and should not be instantiated directly. Instantiate a subclass instead."@en ;
             sh:not
                 [
@@ -9671,20 +9677,14 @@ ns1:DefinedProcess
         [
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
+            sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path ns1:rationale ;
+            sh:path ns1:version ;
         ] ,
         [
             sh:class ns1:DictionaryEntry ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:path ns1:additionalInformation ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:version ;
         ] ;
 .
 
@@ -9724,25 +9724,7 @@ ns1:ExternalIdentifier
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path ns1:comment ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
             sh:path ns1:issuingAuthority ;
-        ] ,
-        [
-            sh:datatype xsd:anyURI ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:identifierLocator ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:identifier ;
         ] ,
         [
             sh:class ns1:ExternalIdentifierType ;
@@ -9801,6 +9783,24 @@ ns1:ExternalIdentifier
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:path ns1:externalIdentifierType ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:identifier ;
+        ] ,
+        [
+            sh:datatype xsd:anyURI ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:identifierLocator ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:comment ;
         ] ;
 .
 
@@ -9863,9 +9863,44 @@ ns1:Artifact
     sh:nodeKind sh:IRI ;
     sh:property 
         [
-            sh:datatype xsd:string ;
+            sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path ns1:standardName ;
+            sh:path ns1:builtTime ;
+            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
+        ] ,
+        [
+            sh:message "https://spdx.org/rdf/3/terms/Core/Artifact is an abstract class and should not be instantiated directly. Instantiate a subclass instead."@en ;
+            sh:not
+                [
+                    sh:hasValue ns1:Artifact ;
+                ] ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:class ns1:Agent ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ns1:suppliedBy ;
+        ] ,
+        [
+            sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:validUntilTime ;
+            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
+        ] ,
+        [
+            sh:class ns1:Agent ;
+            sh:nodeKind sh:IRI ;
+            sh:path ns1:originatedBy ;
+        ] ,
+        [
+            sh:datatype xsd:dateTimeStamp ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:releaseTime ;
+            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
         ] ,
         [
             sh:class ns1:SupportType ;
@@ -9882,50 +9917,15 @@ ns1:Artifact
             sh:path ns1:supportLevel ;
         ] ,
         [
-            sh:class ns1:Agent ;
-            sh:nodeKind sh:IRI ;
-            sh:path ns1:originatedBy ;
-        ] ,
-        [
-            sh:class ns1:Agent ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:path ns1:suppliedBy ;
-        ] ,
-        [
-            sh:datatype xsd:dateTimeStamp ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:releaseTime ;
-            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
-        ] ,
-        [
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
             sh:path ns1:intendedUse ;
         ] ,
         [
-            sh:datatype xsd:dateTimeStamp ;
-            sh:maxCount 1 ;
+            sh:datatype xsd:string ;
             sh:nodeKind sh:Literal ;
-            sh:path ns1:validUntilTime ;
-            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
-        ] ,
-        [
-            sh:datatype xsd:dateTimeStamp ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:builtTime ;
-            sh:pattern "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|23:59:60)Z$" ;
-        ] ,
-        [
-            sh:message "https://spdx.org/rdf/3/terms/Core/Artifact is an abstract class and should not be instantiated directly. Instantiate a subclass instead."@en ;
-            sh:not
-                [
-                    sh:hasValue ns1:Artifact ;
-                ] ;
-            sh:path rdf:type ;
+            sh:path ns1:standardName ;
         ] ;
 .
 
@@ -10039,22 +10039,39 @@ ns1:Element
     sh:nodeKind sh:IRI ;
     sh:property 
         [
-            sh:message "https://spdx.org/rdf/3/terms/Core/Element is an abstract class and should not be instantiated directly. Instantiate a subclass instead."@en ;
-            sh:not
-                [
-                    sh:hasValue ns1:Element ;
-                ] ;
-            sh:path rdf:type ;
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:summary ;
+        ] ,
+        [
+            sh:class ns1:ExternalRef ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path ns1:externalRef ;
+        ] ,
+        [
+            sh:class ns1:CreationInfo ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path ns1:creationInfo ;
+        ] ,
+        [
+            sh:class ns1:IntegrityMethod ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path ns1:verifiedUsing ;
         ] ,
         [
             sh:datatype xsd:string ;
+            sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path ns1:additionalName ;
+            sh:path ns1:description ;
         ] ,
         [
-            sh:class ns1:ExternalIdentifier ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path ns1:externalIdentifier ;
+            sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:name ;
         ] ,
         [
             sh:message "Class is known to not derive from Extension and cannot be used"@en ;
@@ -10529,46 +10546,29 @@ ns1:Element
             sh:datatype xsd:string ;
             sh:maxCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path ns1:summary ;
+            sh:path ns1:comment ;
         ] ,
         [
-            sh:class ns1:CreationInfo ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
+            sh:message "https://spdx.org/rdf/3/terms/Core/Element is an abstract class and should not be instantiated directly. Instantiate a subclass instead."@en ;
+            sh:not
+                [
+                    sh:hasValue ns1:Element ;
+                ] ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:class ns1:ExternalIdentifier ;
             sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path ns1:creationInfo ;
+            sh:path ns1:externalIdentifier ;
+        ] ,
+        [
+            sh:datatype xsd:string ;
+            sh:nodeKind sh:Literal ;
+            sh:path ns1:additionalName ;
         ] ,
         [
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:path ns1:extension ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:comment ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:description ;
-        ] ,
-        [
-            sh:class ns1:ExternalRef ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path ns1:externalRef ;
-        ] ,
-        [
-            sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:path ns1:name ;
-        ] ,
-        [
-            sh:class ns1:IntegrityMethod ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path ns1:verifiedUsing ;
         ] ;
 .
 
