@@ -9,6 +9,8 @@ All notable changes to this project will be documented in this file.
     [ECMA-427 Package-URL (PURL) specification](https://ecma-international.org/publications-and-standards/standards/ecma-427/)
 * Errata and other notable changes are listed in
   [Changes from earlier versions](./docs/annexes/changes.md).
+* [SPDX Lite](./docs/annexes/spdx-lite.md) now uses a `specVersion` without
+  a patch version ("3.1"), in line with the `VersionNumber` datatype.
 
 ## 3.0.1 (2024-12-17)
 
