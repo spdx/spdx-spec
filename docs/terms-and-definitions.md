@@ -110,6 +110,14 @@ system elements or software system elements meet and act on or communicate with 
 
 [SOURCE: ISO/IEC/IEEE 12207:2026, 3.1.33; ISO/IEC/IEEE 15288:2023, 3.20]
 
+**namespace**
+
+Named set of classes, properties, vocabularies, and individuals
+of the SPDX model.
+
+Note 1 to entry: A namespace defines terms; a profile states requirements on
+their use. A profile and a namespace may share a name.
+
 **persona**
 
 representation of a type of user that includes
@@ -127,8 +135,9 @@ to make the persona a realistic character.
 
 scope of usage for SPDX targeting support for particular use cases and scenarios
 
-Note 1 to entry: A profile identifies which particular SPDX namespaces, classes, and properties
-it leverages, along with any custom constraints unique to its use.
+Note 1 to entry: A profile identifies which particular SPDX namespaces,
+classes, and properties it leverages, along with any custom constraints
+unique to its use.
 
 **requirement**
 
